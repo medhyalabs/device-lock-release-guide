@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release the lock before the laptop leaves: a device handover guide</title>
+<meta name="description" content="How to remove Autopilot, Apple Business, Chrome and firmware locks from company laptops before they are sold, donated or recycled.">
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.65 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:2rem;line-height:1.2;text-wrap:balance}
+h2{font-size:1.3rem;margin-top:2.2rem}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #8886;padding:.55rem .7rem;text-align:left;vertical-align:top}
+.note{border:1px solid #8886;border-radius:6px;padding:.8rem 1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Release the lock before the laptop leaves: a device handover guide</h1>
+<p class="note">Written for Westmark Solution, a Toronto company that retires business IT equipment.</p>
+
+<p>A laptop can be wiped, clean and in good working order, and still be useless to the next person. Someone turns it on, connects it to Wi-Fi, and the setup screen asks for a work account at a company they have never heard of. The data is gone, but the lock is not.</p>
+<p>This happens because business devices are often registered with a cloud service by serial number or hardware ID. The registration is held on a server, not on the drive, so erasing the drive does not touch it. Only the organization that owns the registration can normally clear it, and that is much easier while the laptop is still on your desk.</p>
+
+<h2>Four kinds of lock</h2>
+<div class="table">
+<table>
+<thead><tr><th>Lock</th><th>What the next user sees</th><th>Who can clear it</th></tr></thead>
+<tbody>
+<tr><td>Automatic enrolment (Windows Autopilot, Apple Business, ChromeOS)</td><td>Setup screen with your company's sign-in</td><td>Your IT administrator</td></tr>
+<tr><td>Activation Lock on Apple devices</td><td>A request for an Apple Account, or for your organization to unlock it</td><td>The account holder, or your administrator</td></tr>
+<tr><td>Firmware or BIOS password</td><td>A password prompt before startup or in the settings menu</td><td>Whoever holds the password</td></tr>
+<tr><td>Tracking or anti-theft software built into the firmware</td><td>An agent that can return after a reinstall</td><td>The account owner, through the vendor</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Get the order right</h2>
+<p>Releasing a device ends your control of it. If you release first and find out later that the wipe failed, you can no longer send a remote command. Work in this sequence:</p>
+<ol>
+<li>Confirm the user has moved their files and the device is not under a legal or records hold.</li>
+<li>Write down the serial number and match it to the entry in your management console.</li>
+<li>Save any recovery keys you may still need, such as BitLocker or FileVault keys.</li>
+<li>Erase the device, or decide that the drive will be destroyed, and confirm the result.</li>
+<li>Turn off Activation Lock and remove firmware passwords.</li>
+<li>Remove the device from management and from automatic enrolment.</li>
+<li>Reset it, connect it to the internet, and look at the setup screen.</li>
+</ol>
+
+<h2>Windows laptops</h2>
+<p>Deleting a laptop from Intune is not the same as removing it from Autopilot. They are two records. Microsoft's guidance is to delete the device from Intune first, then deregister it in the list of Windows Autopilot devices. If the second step is missed, the laptop will offer your company's sign-in page again after a reset. Give the change time to go through, and check that the serial number has left the Autopilot list before the laptop ships.</p>
+
+<h2>Macs, iPhones and iPads</h2>
+<p>Handle Activation Lock before you release the device from Apple Business. Apple warns that you cannot manage the lock there once the device has been released. If an employee signed in with a personal Apple Account, ask them to sign out and turn off Find My while they still work for you. Finding a former employee months later is a slow way to unlock a laptop. Do not release a device that is only going to Apple for repair.</p>
+
+<h2>Chromebooks</h2>
+<p>Deprovision the device in the Google Admin console and pick the reason that fits, such as retiring it. With forced re-enrolment turned on, a Chromebook that is only wiped will go straight back to your organization. A lost or stolen Chromebook is different: Google's advice is to disable it, not deprovision it.</p>
+
+<h2>Firmware passwords</h2>
+<p>No console will remind you about these. If your team set a BIOS password years ago, find it and clear it on each machine while someone still knows it. On many business models a forgotten password means proof of ownership and a request to the manufacturer.</p>
+
+<h2>Test one, then sample the rest</h2>
+<p>Take one laptop of each type through the whole process, then start it up on a network outside your office. You should see an ordinary setup screen, with no company name and no request for a work account. Once that works, repeat the check on a few machines from each batch. Record the serial number, the date released and the person who did it.</p>
+
+<h2>When a device cannot be released</h2>
+<p>Sometimes the administrator account is gone, or the laptop belonged to a business you acquired. Keep those units in a separate pile and label them. Tell the buyer or recycler before pickup, because a locked laptop may only be worth its parts. If the laptops are leased, check with the leasing company before changing anything.</p>
+
+<h2>What to hand over</h2>
+<p>Send a list with the serial number, model, wipe status and lock status of each device. Never put passwords in that list. Westmark Solution collects business laptops in Toronto and the GTA, logs each one by serial number, wipes or destroys the data, and resells or recycles the hardware. You can read how that works on its page about <a href="https://westmarksolution.com/itad/laptop-disposal">company laptop disposal</a>.</p>
+
+<h2>Vendor instructions</h2>
+<p>Menus change, so follow the current vendor page for the exact steps:</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/autopilot/registration-overview">Microsoft: Windows Autopilot registration overview</a></li>
+<li><a href="https://support.apple.com/guide/business/release-devices-axmec4d28461/web">Apple: Release devices in Apple Business</a></li>
+<li><a href="https://support.google.com/chrome/a/answer/3523633?hl=en">Google: Repair, repurpose, or retire ChromeOS devices</a></li>
+</ul>
+</main>
+</body>
+</html>
